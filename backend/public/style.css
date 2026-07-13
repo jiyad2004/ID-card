@@ -3,115 +3,124 @@
     padding:0;
     box-sizing:border-box;
     font-family:Arial, Helvetica, sans-serif;
+   
+    
 }
 
-body{
-    background:#f2f2f2;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-}
 
-/* Home Page */
-
-.container{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-}
+                                                                  /* Home Page */
 
 .id-card{
     width:350px;
-    background:#0b4b4b;
-    border:3px solid #000;
-    overflow:hidden;
+    border:5px solid #000;
+    overflow: hidden;
+    font-family:Arial,sans-serif;
+    margin:20px auto;
+    background:#023333;
+    display: inline-block;
+    margin-left: 80px;
+    height: 550px;
 }
 
-.header{
-    background:#f5f5f5;
-    height:160px;
-    border-bottom-left-radius:50%;
-    border-bottom-right-radius:50%;
+.card-top{
+    height:150px;
+    background:#e4e4e6;
+    border-bottom-left-radius:50% 40%;
+    border-bottom-right-radius:50% 40%;
     text-align:center;
-    padding-top:20px;
+    position:relative;
+   
+
+   
 }
 
-.header h1{
-    color:#232f80;
-    font-size:30px;
+.card-top h2{
+    color:#0e1b4e;
+    padding-top:25px;
+    font-size:40px;
     font-weight:bold;
 }
 
-.photo{
-    width:140px;
-    height:140px;
+.photo-box{
+    width:130px;
+    height:130px;
+    background:#efeff1;
     border-radius:50%;
-    background:#fff;
-    margin:-55px auto 20px;
+    position:absolute;
+    left:50%;
+    bottom:-65px;
+    transform:translateX(-50%);
     display:flex;
     justify-content:center;
     align-items:center;
-    border:8px solid white;
 }
 
-.photo img{
-    width:120px;
-    height:120px;
+.photo-box img{
+    width:100px;
+    height:100px;
     border-radius:50%;
     object-fit:cover;
 }
 
-.details{
-    padding:10px 20px;
+.card-body{
+    padding:90px 20px 20px;
 }
 
-.row{
+.field{
     display:flex;
     align-items:center;
-    margin:18px 0;
+    margin-bottom:18px;
 }
 
-.row label{
-    width:80px;
-    color:white;
-    font-size:20px;
+.field label{
+    width:90px;
+    color:#f9f9fc;
+    font-size:18px;
     font-weight:bold;
 }
 
-.row input{
+.field input{
     flex:1;
-    padding:8px;
-    font-size:16px;
+    padding:10px;
     border:none;
-    outline:none;
-    background:#ddd;
+    font-size:18px;
+    color: #01010c;
+    background-color: #fdfcfc;
 }
 
 .buttons{
     display:flex;
-    justify-content:space-evenly;
-    padding:20px;
+    justify-content:space-between;
+    padding-top: 30px;
+   
 }
 
-.buttons button{
-    width:90px;
-    height:40px;
-    border:none;
-    background:white;
-    cursor:pointer;
-    font-size:16px;
-    transition:0.3s;
+
+.edit{
+   color: #000000;
+    background-color: #075804;
+    width: 80px;
+  
+  height: 30px;
 }
 
-.buttons button:hover{
-    background:#1d74f5;
-    color:white;
+.save{
+  
+    color:rgb(0, 0, 0);
+    background-color: #f1f3f7;
+    width: 80px;
+     height: 30px;
 }
 
-.add-btn{
-    margin-top:20px;
+.delete{
+   
+    color:rgb(6, 5, 7);
+    background-color: #77081a;
+    width: 80px;
+     height: 30px;
 }
+
+
 
 .add-btn button{
     width:180px;
@@ -119,15 +128,20 @@ body{
     background:#1d74f5;
     color:white;
     border:none;
-    cursor:pointer;
     font-size:18px;
+    margin-left: 80%;
 }
 
 .add-btn button:hover{
     background:#1259c3;
 }
 
-/* Add Page */
+
+#name{
+    height: 50px;
+}
+
+                                                                           /* Add Page */
 
 .form-box{
     width:420px;
@@ -135,6 +149,8 @@ body{
     padding:30px;
     border-radius:10px;
     box-shadow:0 0 10px rgba(0,0,0,.3);
+    margin-left: 500px;
+    margin-top: 30px;
 }
 
 .form-box h2{

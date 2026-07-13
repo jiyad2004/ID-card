@@ -1,124 +1,119 @@
-const nameInput = document.getElementById("name");
-const classInput = document.getElementById("class");
-const rollInput = document.getElementById("rollno");
-const phoneInput = document.getElementById("phone");
-const photo = document.getElementById("photo");
-
-const editBtn = document.getElementById("editBtn");
-const saveBtn = document.getElementById("saveBtn");
-const deleteBtn = document.getElementById("deleteBtn");
-
-let studentId = "";
-
-                                                                                // Load student data
-async function loadStudent() {
-    try {
-        const response = await fetch("http://localhost:3000/students");
-
-        const students = await response.json();
-
-        if (students.length > 0) {
-
-            const student = students[0];
-
-            studentId = student._id;
-
-            nameInput.value = student.name;
-            classInput.value = student.class;
-            rollInput.value = student.rollno;
-            phoneInput.value = student.phone;
-
-            if (student.photo) {
-                photo.src = student.photo;
-            }
-        }
-
-    } catch (error) {
-        console.log(error);
-    }
-}
-
-loadStudent();
 
 
-// Enable Editing
-editBtn.addEventListener("click", () => {
-
-    nameInput.disabled = false;
-    classInput.disabled = false;
-    rollInput.disabled = false;
-    phoneInput.disabled = false;
-
-});
 
 
-                                                                     // Save Updated Student
-saveBtn.addEventListener("click", async () => {
+function createCard(student) {
 
-    const student = {
-    name: nameInput.value,
-    class: classInput.value,
-    rollno: rollInput.value,
-    phone: phoneInput.value,
-    photo: photo.src
-};
-    try {
+    const card = document.createElement("div");
+    card.className = "id-card";
+card.innerHTML = `
+<div class="card-top">
+    <h2>GHSS NILAMBUR</h2>
 
-        const response = await fetch(`http://localhost:3000/students/${studentId}`, {
+    <div class="photo-box">
+        <img src="${student.photo || 'profile.png'}" alt="Photo">
+    </div>
+</div>
 
+<div class="card-body">
+
+    <div class="field">
+        <label>Name</label>
+        <input type="text" value="${student.name}" disabled>
+    </div>
+
+    <div class="field">
+        <label>Class</label>
+        <input type="text" value="${student.class}" disabled>
+    </div>
+
+    <div class="field">
+        <label>Roll No</label>
+        <input type="text" value="${student.rollno}" disabled>
+    </div>
+
+    <div class="field">
+        <label>Phone</label>
+        <input type="text" value="${student.phone}" disabled>
+    </div>
+
+    <div class="buttons">
+        <button class="edit">EDIT</button>
+        <button class="save">SAVE</button>
+        <button class="delete">DELETE</button>
+    </div>
+
+</div>
+`;
+
+    const inputs = card.querySelectorAll("input");
+
+    const editBtn = card.querySelector(".edit");
+    const saveBtn = card.querySelector(".save");
+    const deleteBtn = card.querySelector(".delete");
+
+    editBtn.onclick = () => {
+        inputs.forEach(input => input.disabled = false);
+    };
+
+    saveBtn.onclick = async () => {
+
+        const studentData = {
+            name: inputs[0].value,
+            class: inputs[1].value,
+            rollno: inputs[2].value,
+            phone: inputs[3].value,
+            photo: student.photo
+        };
+
+        const res = await fetch(`http://localhost:3000/students/${student._id}`, {
             method: "PUT",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
-            body: JSON.stringify(student)
-
+            body: JSON.stringify(studentData)
         });
 
-        const result = await response.json();
+        const result = await res.json();
 
         alert(result.message);
 
-        nameInput.disabled = true;
-        classInput.disabled = true;
-        rollInput.disabled = true;
-        phoneInput.disabled = true;
+        inputs.forEach(input => input.disabled = true);
+    };
 
-    } catch (error) {
+    deleteBtn.onclick = async () => {
 
-        console.log(error);
+        if (!confirm("Delete this student?")) return;
 
-    }
-
-});
-
-
-                                                                             // Delete Student
-deleteBtn.addEventListener("click", async () => {
-
-    const ok = confirm("Delete this student?");
-
-    if (!ok) return;
-
-    try {
-
-        const response = await fetch(`http://localhost:3000/students/${studentId}`, {
-
+        await fetch(`http://localhost:3000/students/${student._id}`, {
             method: "DELETE"
-
         });
 
-        const result = await response.json();
+        loadStudents();
+    };
 
-        alert(result.message);
+    container.appendChild(card);
+}
 
-        location.reload();
 
-    } catch (error) {
 
-        console.log(error);
 
+const container = document.getElementById("cardContainer");
+
+async function loadStudents() {
+    try {
+        const res = await fetch("http://localhost:3000/students");
+        const students = await res.json();
+
+        container.innerHTML = "";
+
+        students.forEach(student => {
+            createCard(student);
+        });
+
+    } catch (err) {
+        console.log(err);
     }
+}
 
-});
+loadStudents();

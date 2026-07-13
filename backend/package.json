@@ -11,6 +11,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "mongodb": "^7.4.0"
+    "mongodb": "^7.5.0"
   }
 }

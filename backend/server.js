@@ -4,15 +4,15 @@ const path = require("path");
 
 const { MongoClient, ObjectId } = require("mongodb");
 
-// MongoDB URL
-const url = "mongodb://127.0.0.1:27017";
+                                                               // MongoDB URL
+const url ="mongodb://127.0.0.1:27017";
 
-// Database Name
+                                                                // Database Name
 const dbName = "studentdb";
 
 let db;
 
-// Connect MongoDB
+                                                                // Connect MongoDB
 MongoClient.connect(url)
 .then(client => {
 
@@ -28,7 +28,7 @@ MongoClient.connect(url)
 });
 
 
-// Create Server
+                                                                   // Create Server
 const server = http.createServer((req, res) => {
 
     let filePath;
@@ -126,7 +126,7 @@ if (req.method === "GET" && req.url === "/students") {
                                                                              // ADD NEW STUDENT
 
 
-if (req.method === "POST" && req.url === "/students") {
+ if (req.method === "POST" && req.url === "/students") {
 
     let body = "";
 
@@ -171,6 +171,58 @@ if (req.method === "POST" && req.url === "/students") {
 
     return;
 
+}
+
+
+
+if (req.method === "POST" && req.url === "/students") {
+
+    let body = "";
+
+    req.on("data", chunk => {
+        body += chunk;
+    });
+
+    req.on("end", async () => {
+
+        try {
+
+            console.log("Body:", body);
+
+            const student = JSON.parse(body);
+
+            console.log("Student:", student);
+
+            const result = await db.collection("students").insertOne(student);
+
+            console.log("Inserted:", result);
+
+            res.writeHead(201, {
+                "Content-Type": "application/json",
+                "Access-Control-Allow-Origin": "*"
+            });
+
+            res.end(JSON.stringify({
+                message: "Student Added Successfully"
+            }));
+
+        } catch (err) {
+
+            console.log("Error:", err);
+
+            res.writeHead(500, {
+                "Content-Type": "application/json"
+            });
+
+            res.end(JSON.stringify({
+                message: err.message
+            }));
+
+        }
+
+    });
+
+    return;
 }
                                  
                                                                            // UPDATE STUDENT
@@ -302,3 +354,12 @@ server.listen(3000,()=>{
     console.log("http://localhost:3000");
 
 });
+
+
+
+
+
+
+
+
+
